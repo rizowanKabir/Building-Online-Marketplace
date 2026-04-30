@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Conversation{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-6 text-3xl">Conversation</h1>
+
+<div class="space-y-4 mb-6">
+
+    {% for message in conversation.messages.all|dictsort:"created_at" %}
+
+        <div class="p-4 rounded-xl flex 
+            {% if message.created_by == request.user %}
+                bg-blue-100 justify-end
+            {% else %}
+                bg-gray-100
+            {% endif %}">
+
+            <div>
+                <p class="text-sm text-gray-500 mb-1">
+                    <strong>{{ message.created_by.username }}</strong>
+                    • {{ message.created_at|date:"M d, H:i" }}
+                </p>
+
+                <p class="break-words">
+                    {{ message.content }}
+                </p>
+            </div>
+
+        </div>
+
+    {% empty %}
+        <p>No messages yet.</p>
+    {% endfor %}
+
+</div>
+
+<form method="post" class="space-y-3">
+    {% csrf_token %}
+
+    <div class="p-4 bg-gray-100 rounded-xl">
+        {{ form.as_p }}
+    </div>
+
+    <button class="py-3 px-6 bg-teal-500 hover:bg-teal-700 text-white rounded-xl">
+        Send
+    </button>
+</form>
+
+{% endblock %}
